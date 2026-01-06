@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Darosham ✨</title>
+    <style>
+        :root { --accent: #ff4b7d; --bg: #0a0a0a; }
+        body { margin: 0; background: var(--bg); color: white; font-family: 'Segoe UI', sans-serif; overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        
+        .screen { width: 100vw; height: 100vh; position: absolute; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; box-sizing: border-box; transition: 0.5s; }
+        .hidden { display: none !important; }
+
+        .btn { background: var(--accent); color: white; border: none; padding: 15px 40px; border-radius: 50px; font-weight: bold; cursor: pointer; font-size: 1.1rem; z-index: 100; box-shadow: 0 4px 15px rgba(255, 75, 125, 0.3); }
+        
+        /* The Tricky Page */
+        .question-box { background: rgba(255,255,255,0.05); padding: 40px 20px; border-radius: 30px; border: 1px solid var(--accent); width: 100%; max-width: 320px; position: relative; min-height: 250px; display: flex; flex-direction: column; justify-content: center; }
+        #noBtn { background: #444; position: relative; margin-left: 10px; transition: 0.1s ease; }
+
+        /* The Message */
+        .msg-content { background: rgba(255,255,255,0.08); padding: 25px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); font-size: 15px; line-height: 1.7; text-align: left; max-width: 380px; max-height: 80vh; overflow-y: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px); }
+            50% { transform: translate(-3px, 1px); }
+            100% { transform: translate(1px, -1px); }
+        }
+        .shake { animation: shake 0.2s infinite; }
+    </style>
+</head>
+<body id="mainBody">
+
+    <div id="screen1" class="screen">
+        <h1 style="font-size: 2.5rem; margin-bottom: 10px;">2026 🎉</h1>
+        <p style="opacity: 0.8; margin-bottom: 30px;">A special wish for Darosham...</p>
+        <button class="btn" onclick="showScreen(2)">Open Surprise ✨</button>
+    </div>
+
+    <div id="screen2" class="screen hidden">
+        <div class="question-box" id="qBox">
+            <h2 id="qText" style="margin-bottom: 30px; min-height: 80px; display: flex; align-items: center; justify-content: center;">
+                Will you be my bestie <br>forever, Darosham? 🫂
+            </h2>
+            <div style="display: flex; justify-content: center; align-items: center; min-height: 60px;">
+                <button class="btn" onclick="showScreen(3)">YES! ❤️</button>
+                <button class="btn" id="noBtn" onmouseover="moveNo()" onclick="moveNo()">NO 🥺</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen3" class="screen hidden">
+        <div class="msg-content">
+            <h2 style="text-align:center; margin-top:0; color:var(--accent);">Happy New Year, Darosham! 🎉✨</h2>
+            Happy New Year, Darosham! 🎉✨
+Wishing you a year full of laughter, happiness, and all the little moments that make life magical 😏💖. May 2026 bring you everything you’ve dreamed of and more, and may it be a year where the best memories are only the ones you want to keep 💫. Here’s to new adventures, endless smiles, and maybe a few moments with me sneaking into your favorite memories too 😉💖.
+        </div>
+    </div>
+
+    <script>
+        let requestIndex = 0;
+        const requests = [
+            "Think again 🥺",
+            "Are you really sure? 😢",
+            "Please? For me? 👉👈",
+            "You're breaking my heart... 💔",
+            "Don't be so mean! 😭",
+            "Just click YES already! 😂",
+            "I'm not letting you say no! 😤"
+        ];
+
+        function showScreen(num) {
+            document.getElementById('screen1').classList.add('hidden');
+            document.getElementById('screen2').classList.add('hidden');
+            document.getElementById('screen3').classList.add('hidden');
+            document.getElementById('screen' + num).classList.remove('hidden');
+
+            if(num === 3) {
+                document.getElementById('mainBody').style.background = "linear-gradient(135deg, #1a1a2e, #16213e)";
+                startHearts();
+            }
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const qBox = document.getElementById('qBox');
+            const body = document.getElementById('mainBody');
+            const qText = document.getElementById('qText');
+            
+            btn.style.position = 'fixed';
+            
+            const padding = 50;
+            const maxX = window.innerWidth - btn.offsetWidth - padding;
+            const maxY = window.innerHeight - btn.offsetHeight - padding;
+            
+            const newX = Math.random() * maxX + padding/2;
+            const newY = Math.random() * maxY + padding/2;
+            
+            btn.style.left = newX + 'px';
+            btn.style.top = newY + 'px';
+
+            // Cycle through requests
+            qText.innerHTML = requests[requestIndex];
+            requestIndex = (requestIndex + 1) % requests.length;
+
+            // Dramatic effect
+            body.style.background = "#4a0e0e";
+            qBox.classList.add('shake');
+            
+            setTimeout(() => {
+                body.style.background = "#0a0a0a";
+                qBox.classList.remove('shake');
+            }, 150);
+        }
+
+        function startHearts() {
+            setInterval(() => {
+                const h = document.createElement('div');
+                h.innerHTML = '❤️';
+                h.style.position = 'fixed';
+                h.style.left = Math.random() * 100 + 'vw';
+                h.style.top = '110vh';
+                h.style.fontSize = '20px';
+                h.style.color = 'var(--accent)';
+                h.style.transition = '4s linear';
+                document.body.appendChild(h);
+                setTimeout(() => {
+                    h.style.transform = 'translateY(-120vh)';
+                    h.style.opacity = '0';
+                }, 100);
+                setTimeout(() => h.remove(), 4000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
